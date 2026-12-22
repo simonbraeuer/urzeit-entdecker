@@ -2,34 +2,36 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Breakout Game - E2E Tests', () => {
   test('should load Breakout and display paddle and ball', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
-    
-    // Start game
-    await page.waitForSelector('button:has-text("Begegnung starten")');
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1500);
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Verify breakout interface
     const scoreDisplay = await page.locator('text=Punkte:').isVisible();
+    const startButton = await page.locator('button:has-text("Begegnung starten")').isVisible();
+    
+    expect(scoreDisplay).toBeFalsy();
+    expect(startButton).toBeTruthy();
+    
+    // Start game
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
+    
+    // Verify breakout interface
+    const scoreDisplayAfter = await page.locator('text=Punkte:').isVisible();
     const closeButton = await page.locator('button:has-text("Schließen")').isVisible();
     
-    expect(scoreDisplay).toBeTruthy();
+    expect(scoreDisplayAfter).toBeTruthy();
     expect(closeButton).toBeTruthy();
     
     // Close
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should respond to paddle movement (left/right)', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1000);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Paddle movement controls
     for (let i = 0; i < 5; i++) {
@@ -47,19 +49,15 @@ test.describe('Breakout Game - E2E Tests', () => {
     expect(gameActive).toBeTruthy();
     
     // Close
-    await gameActive.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should handle ball launch with space bar', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung stanten")').first().catch(() => 
-      page.locator('button:has-text("Begegnung starten")').first()
-    );
-    await startButton.click();
-    
-    await page.waitForTimeout(1000);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Launch ball
     await page.keyboard.press('Space');
@@ -80,18 +78,15 @@ test.describe('Breakout Game - E2E Tests', () => {
     expect(scoreDisplay).toBeTruthy();
     
     // Close
-    const closeButton = await page.locator('button:has-text("Schließen")').first();
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should track bricks destroyed and score', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1500);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Get initial score
     const initialScore = await page.locator('text=Punkte:').first().textContent();
@@ -117,12 +112,11 @@ test.describe('Breakout Game - E2E Tests', () => {
     expect(finalScore).toMatch(/Punkte:\s*\d+/);
     
     // Close
-    const closeButton = await page.locator('button:has-text("Schließen")').first();
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should handle ball bouncing off walls and paddle', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     const errors: string[] = [];
     page.on('console', msg => {
@@ -130,10 +124,8 @@ test.describe('Breakout Game - E2E Tests', () => {
     });
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1500);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Launch and play
     await page.keyboard.press('Space');
@@ -151,18 +143,15 @@ test.describe('Breakout Game - E2E Tests', () => {
     expect(criticalErrors.length).toBe(0);
     
     // Close
-    const closeButton = await page.locator('button:has-text("Schließen")').first();
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should detect level completion when all bricks destroyed', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1500);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Launch ball
     await page.keyboard.press('Space');
@@ -176,26 +165,20 @@ test.describe('Breakout Game - E2E Tests', () => {
       await page.waitForTimeout(100);
     }
     
-    // Check for level complete or game over
-    const levelComplete = await page.locator('text=komplett').isVisible().catch(() => false);
-    const gameOver = await page.locator('text=GAME OVER').isVisible().catch(() => false);
-    
     // At least game should be playable
     const closeButton = await page.locator('button:has-text("Schließen")').isVisible();
     expect(closeButton).toBeTruthy();
     
     // Close
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should handle ball going out of bounds (lives system)', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
-    
-    await page.waitForTimeout(1500);
+    await page.locator('button:has-text("Begegnung starten")').click();
+    await page.waitForTimeout(500);
     
     // Launch ball
     await page.keyboard.press('Space');
@@ -209,26 +192,22 @@ test.describe('Breakout Game - E2E Tests', () => {
       await page.waitForTimeout(150);
     }
     
-    // Check if game continues or over
-    const gameOverDisplay = await page.locator('text=GAME OVER').isVisible().catch(() => false);
-    
     // Close button should work
     const closeButton = await page.locator('button:has-text("Schließen")').isVisible();
     expect(closeButton).toBeTruthy();
     
     // Close
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 
   test('should maintain smooth ball physics and paddle response', async ({ page }) => {
-    await page.goto('/urzeit-entdecker');
+    await page.goto('/urzeit-entdecker?poi=4');
     
     // Start game
-    const startButton = await page.locator('button:has-text("Begegnung starten")').first();
-    await startButton.click();
+    await page.locator('button:has-text("Begegnung starten")').click();
     
     const startTime = Date.now();
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(500);
     
     // Launch and continuous gameplay
     await page.keyboard.press('Space');
@@ -247,7 +226,6 @@ test.describe('Breakout Game - E2E Tests', () => {
     expect(elapsedTime).toBeLessThan(10000);
     
     // Close
-    const closeButton = await page.locator('button:has-text("Schließen")').first();
-    await closeButton.click();
+    await page.locator('button:has-text("Schließen")').click();
   });
 });

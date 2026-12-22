@@ -124,8 +124,37 @@ export class App implements AfterViewInit, OnDestroy {
 
   constructor() {
     this.pois.set(this.poiService.getAll());
+    
+    // Check for poi query parameter for E2E testing
+    const params = new URLSearchParams(window.location.search);
+    const poiParam = params.get('poi');
+    
+    let selectedPoiToSet: IPoi | null = null;
+    
+    if (poiParam) {
+      // Try to find POI by ID (numeric) or name (case-insensitive)
+      const allPois = this.poiService.getAll();
+      const poiId = parseInt(poiParam, 10);
+      
+      const foundPoi = isNaN(poiId)
+        ? allPois.find(p => p.name.toLowerCase().includes(poiParam.toLowerCase()))
+        : allPois.find(p => p.id === poiId);
+      
+      if (foundPoi) {
+        selectedPoiToSet = foundPoi;
+        // Auto-navigate to POI and ensure it's in range
+        this.playerLat.set(foundPoi.lat);
+        this.playerLng.set(foundPoi.lng);
+      }
+    }
+    
+    // Set selected POI (either from query param or first POI)
     const firstPoi = this.poiService.getAll()[0];
-    if (firstPoi) this.selectedPoi.set(firstPoi);
+    if (selectedPoiToSet) {
+      this.selectedPoi.set(selectedPoiToSet);
+    } else if (firstPoi) {
+      this.selectedPoi.set(firstPoi);
+    }
 
     effect(() => {
       const pos: [number, number] = [this.playerLat(), this.playerLng()];
