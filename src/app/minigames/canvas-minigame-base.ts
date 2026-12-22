@@ -179,7 +179,16 @@ export abstract class CanvasMinigameBase implements IMinigame {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px Arial';
     
+    // Game name
+    ctx.fillStyle = '#FFD700';
+    ctx.font = 'bold 18px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(this.name, width / 2, 25);
+    ctx.textAlign = 'left';
+    
     // Score
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px Arial';
     ctx.fillText(`Score: ${this.getScore()}`, 10, 25);
     
     // Level
