@@ -25,12 +25,6 @@ const ENCOUNTER_RADIUS_M = 180;
         </div>
       </header>
 
-      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.85rem;">
-        <label><input type="checkbox" [checked]="showSchichten()" (change)="showSchichten.set(!showSchichten())" /> Schichten</label>
-        <label><input type="checkbox" [checked]="showAusgrabung()" (change)="showAusgrabung.set(!showAusgrabung())" /> Ausgrabung</label>
-        <label><input type="checkbox" [checked]="showWege()" (change)="showWege.set(!showWege())" /> Wege</label>
-      </div>
-
       <div #mapHost class="no-print" style="flex:1;min-height:320px;border-radius:12px;overflow:hidden;border:2px solid #d97706;"></div>
 
       <section class="no-print" style="background:#fffbeb;border:2px solid #d97706;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;">
@@ -101,9 +95,6 @@ export class App implements AfterViewInit, OnDestroy {
   readonly showCertificate = signal<boolean>(false);
   readonly gpsActive = signal<boolean>(false);
   readonly useUrzeitFallback = signal<boolean>(false);
-  readonly showSchichten = signal<boolean>(true);
-  readonly showAusgrabung = signal<boolean>(true);
-  readonly showWege = signal<boolean>(true);
   readonly currentGameScore = signal<number>(0);
   readonly gameCompleted = signal<boolean>(false);
 
@@ -113,11 +104,6 @@ export class App implements AfterViewInit, OnDestroy {
   private playerMarker: L.CircleMarker | null = null;
   private radiusCircle: L.Circle | null = null;
   private poiLayer = L.layerGroup();
-  private overlayLayers = {
-    schichten: L.layerGroup(),
-    ausgrabung: L.layerGroup(),
-    wege: L.layerGroup()
-  };
   private topoLayer: L.TileLayer | null = null;
   private urzeitLayer: L.GridLayer | null = null;
   private watchId: number | null = null;
@@ -164,12 +150,6 @@ export class App implements AfterViewInit, OnDestroy {
     effect(() => {
       this.progress.progress();
       this.renderMarkers();
-    });
-    effect(() => {
-      if (!this.map) return;
-      this.syncOverlay('schichten', this.showSchichten());
-      this.syncOverlay('ausgrabung', this.showAusgrabung());
-      this.syncOverlay('wege', this.showWege());
     });
     effect(() => {
       if (!this.map || !this.topoLayer || !this.urzeitLayer) return;
@@ -233,13 +213,6 @@ export class App implements AfterViewInit, OnDestroy {
     this.urzeitLayer = new (UrzeitGrid as unknown as new (opts?: L.GridLayerOptions) => L.GridLayer)({ minZoom: 12, maxZoom: 18 });
     this.topoLayer.addTo(this.map);
 
-    L.circle([48.3563, 15.6897], { radius: 950, color: '#d97706', fillOpacity: 0.12 }).addTo(this.overlayLayers.schichten);
-    L.circle([48.3662, 15.6956], { radius: 420, color: '#dc2626', fillOpacity: 0.14, dashArray: '6,4' }).addTo(this.overlayLayers.ausgrabung);
-    L.polyline(this.pois().slice(0, 10).map((p) => [p.lat, p.lng] as [number, number]), { color: '#16a34a', weight: 4, dashArray: '8,6' }).addTo(this.overlayLayers.wege);
-    this.overlayLayers.schichten.addTo(this.map);
-    this.overlayLayers.ausgrabung.addTo(this.map);
-    this.overlayLayers.wege.addTo(this.map);
-
     this.poiLayer.addTo(this.map);
     this.playerMarker = L.circleMarker([this.playerLat(), this.playerLng()], { radius: 9, color: '#fff', fillColor: '#2563eb', fillOpacity: 1 }).addTo(this.map);
     this.radiusCircle = L.circle([this.playerLat(), this.playerLng()], { radius: ENCOUNTER_RADIUS_M, color: '#2563eb', dashArray: '6,5', fillOpacity: 0.12 }).addTo(this.map);
@@ -250,13 +223,6 @@ export class App implements AfterViewInit, OnDestroy {
       this.playerLng.set(e.latlng.lng);
     });
     this.renderMarkers();
-  }
-
-  private syncOverlay(key: 'schichten' | 'ausgrabung' | 'wege', visible: boolean): void {
-    if (!this.map) return;
-    const layer = this.overlayLayers[key];
-    if (visible && !this.map.hasLayer(layer)) layer.addTo(this.map);
-    if (!visible && this.map.hasLayer(layer)) this.map.removeLayer(layer);
   }
 
   private renderMarkers(): void {
