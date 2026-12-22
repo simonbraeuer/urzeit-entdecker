@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { JoustGame } from '../minigames/joust-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class HallstattFibulaPoi implements IPoi {
@@ -14,10 +14,8 @@ export class HallstattFibulaPoi implements IPoi {
   readonly fact = 'Bogen- und Tierfibeln hielten Gewänder zusammen.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 11,
-      scorePerTap: 20
+    return new JoustGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

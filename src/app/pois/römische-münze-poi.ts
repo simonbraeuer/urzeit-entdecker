@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { DefenderGame } from '../minigames/defender-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class RoemischeMuenzePoi implements IPoi {
@@ -14,10 +14,8 @@ export class RoemischeMuenzePoi implements IPoi {
   readonly fact = 'Römische Denare weisen auf nahe Verkehrsrouten hin.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 10,
-      scorePerTap: 20
+    return new DefenderGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

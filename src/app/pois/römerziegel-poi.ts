@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { PhoenixGame } from '../minigames/phoenix-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class RoemerziegelPoi implements IPoi {
@@ -14,10 +14,8 @@ export class RoemerziegelPoi implements IPoi {
   readonly fact = 'Gestempelte Ziegel der Antike.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 8,
-      scorePerTap: 20
+    return new PhoenixGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

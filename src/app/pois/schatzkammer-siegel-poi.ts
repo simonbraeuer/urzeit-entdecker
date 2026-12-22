@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { MazeGame } from '../minigames/maze-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class SchatzkatmerSiegelPoi implements IPoi {
@@ -14,10 +14,8 @@ export class SchatzkatmerSiegelPoi implements IPoi {
   readonly fact = 'Das Finalsiegel aller Epochen im Traisental.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 7,
-      scorePerTap: 20
+    return new MazeGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

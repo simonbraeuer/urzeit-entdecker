@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { TetrisGame } from '../minigames/tetris-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class KeramikgefaessPoi implements IPoi {
@@ -14,10 +14,8 @@ export class KeramikgefaessPoi implements IPoi {
   readonly fact = 'Fein geglättete Urnen und Schalen aus Reichersdorf.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 7,
-      scorePerTap: 20
+    return new TetrisGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

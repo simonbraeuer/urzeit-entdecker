@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { TempestGame } from '../minigames/tempest-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class SpinnwirtelPoi implements IPoi {
@@ -14,10 +14,8 @@ export class SpinnwirtelPoi implements IPoi {
   readonly fact = 'Tongewichte an Handspindeln für gleichmäßiges Garn.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 10,
-      scorePerTap: 20
+    return new TempestGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { ArcheryGame } from '../minigames/archery-game';
+import { CentipedeGame } from '../minigames/centipede-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class LossSchaedelPoi implements IPoi {
@@ -14,9 +14,8 @@ export class LossSchaedelPoi implements IPoi {
   readonly fact = 'Bedeutendes frühbronzezeitliches Gräberfeld in Franzhausen.';
 
   getMinigame(): IMinigame {
-    return new ArcheryGame({
-      name: `${this.emoji} ${this.name}`,
-      viewSize: 100
+    return new CentipedeGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

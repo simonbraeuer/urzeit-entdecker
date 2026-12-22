@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { FirewellGame } from '../minigames/firewell-game';
+import { SnakeGame } from '../minigames/snake-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class MushelAnhaengerPoi implements IPoi {
@@ -14,9 +14,8 @@ export class MushelAnhaengerPoi implements IPoi {
   readonly fact = 'Spondylus-Muscheln aus dem Mittelmeer.';
 
   getMinigame(): IMinigame {
-    return new FirewellGame({
-      name: `${this.emoji} ${this.name}`,
-      viewSize: 100
+    return new SnakeGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

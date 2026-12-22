@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { DigDugGame } from '../minigames/digdug-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class LochbeilPoi implements IPoi {
@@ -14,10 +14,8 @@ export class LochbeilPoi implements IPoi {
   readonly fact = 'Durchbohrte Steinäxte aus der Kupferzeit.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 9,
-      scorePerTap: 20
+    return new DigDugGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

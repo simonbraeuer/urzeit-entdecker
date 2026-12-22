@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { GalagaGame } from '../minigames/galaga-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class SchmelztiegelPoi implements IPoi {
@@ -14,10 +14,8 @@ export class SchmelztiegelPoi implements IPoi {
   readonly fact = 'Bronzelegierung im kleinen Schmelztiegel.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 11,
-      scorePerTap: 20
+    return new GalagaGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

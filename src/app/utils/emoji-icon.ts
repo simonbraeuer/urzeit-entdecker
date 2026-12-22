@@ -1,35 +1,13 @@
 import * as L from 'leaflet';
 
 export function createEmojiIcon(emoji: string, isFound: boolean = false): L.Icon {
-  const html = `
-    <div style="
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      background: ${isFound ? '#16a34a' : '#d97706'};
-      border-radius: 50%;
-      border: 3px solid #fff;
-      font-size: 28px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      position: relative;
-    ">
-      ${emoji}
-      ${isFound ? '<span style="position: absolute; top: -6px; right: -6px; background: #fff; color: #16a34a; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">✓</span>' : ''}
-    </div>
-  `;
+  // Create SVG with emoji perfectly centered
+  const simpleSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="${isFound ? '#16a34a' : '#d97706'}" stroke="#fff" stroke-width="3"/>
+    <text x="24" y="24" font-size="28" text-anchor="middle" dominant-baseline="central" font-family="Apple Color Emoji, Segoe UI Emoji, sans-serif">${emoji}</text>
+  </svg>`;
 
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-      <foreignObject width="48" height="48" x="0" y="0">
-        ${html}
-      </foreignObject>
-    </svg>
-  `;
-
-  // Properly encode UTF-8 for base64
-  const utf8String = unescape(encodeURIComponent(svg));
+  const utf8String = unescape(encodeURIComponent(simpleSvg));
   const base64String = btoa(utf8String);
   
   return L.icon({
@@ -37,7 +15,6 @@ export function createEmojiIcon(emoji: string, isFound: boolean = false): L.Icon
     iconSize: [48, 48],
     iconAnchor: [24, 48],
     popupAnchor: [0, -48],
-    tooltipAnchor: [0, -48],
-    className: 'emoji-icon'
+    tooltipAnchor: [0, -48]
   });
 }

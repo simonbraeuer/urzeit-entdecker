@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { BoulderDashGame } from '../minigames/boulderdash-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class SchleifsteinPoi implements IPoi {
@@ -14,10 +14,8 @@ export class SchleifsteinPoi implements IPoi {
   readonly fact = 'Sandsteinplatten zum Schärfen von Beilen.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 11,
-      scorePerTap: 20
+    return new BoulderDashGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

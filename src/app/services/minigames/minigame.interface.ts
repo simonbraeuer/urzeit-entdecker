@@ -1,4 +1,31 @@
-export type GameType = 'click' | 'tapping' | 'collect' | 'avoid' | 'boxgun' | 'hunt' | 'splash' | 'dodge' | 'archery' | 'firewell';
+export type GameType = 
+  | 'click' 
+  | 'collect' 
+  | 'avoid' 
+  | 'boxgun' 
+  | 'hunt' 
+  | 'splash' 
+  | 'dodge' 
+  | 'archery' 
+  | 'firewell'
+  | 'breakout'
+  | 'spaceinvaders'
+  | 'lunarlander'
+  | 'donkeykong'
+  | 'asteroids'
+  | 'centipede'
+  | 'snake'
+  | 'tetris'
+  | 'frogger'
+  | 'galaga'
+  | 'maze'
+  | 'digdug'
+  | 'boulderdash'
+  | 'tempest'
+  | 'defender'
+  | 'joust'
+  | 'adventure'
+  | 'phoenix';
 
 export interface IMinigame {
   readonly id: string;

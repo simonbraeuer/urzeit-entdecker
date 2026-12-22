@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { FroggerGame } from '../minigames/frogger-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class KnochennadelPoi implements IPoi {
@@ -14,10 +14,8 @@ export class KnochennadelPoi implements IPoi {
   readonly fact = 'Durchlochte Knochennadeln aus dem Jungsteinzeit-Alltag.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 7,
-      scorePerTap: 20
+    return new FroggerGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

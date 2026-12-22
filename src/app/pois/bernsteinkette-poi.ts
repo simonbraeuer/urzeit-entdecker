@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { BoxgunGame } from '../minigames/boxgun-game';
+import { BreakoutGame } from '../minigames/breakout-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class BernsteinKettePoi implements IPoi {
@@ -14,9 +14,8 @@ export class BernsteinKettePoi implements IPoi {
   readonly fact = 'Baltischer Bernstein belegt weite Handelswege.';
 
   getMinigame(): IMinigame {
-    return new BoxgunGame({
-      name: `${this.emoji} ${this.name}`,
-      viewSize: 100
+    return new BreakoutGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

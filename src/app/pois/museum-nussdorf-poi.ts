@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { CollectGame } from '../minigames/collect-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class MuseumNussdorfPoi implements IPoi {
@@ -14,10 +14,8 @@ export class MuseumNussdorfPoi implements IPoi {
   readonly fact = 'Zentrales Museum in Nußdorf ob der Traisen (Marktpl. 1 · Di–So 09:00–17:00).';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 10,
-      scorePerTap: 20
+    return new CollectGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { SplashGame } from '../minigames/splash-game';
+import { DonkeyKongGame } from '../minigames/donkeykong-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class BronzebeilPoi implements IPoi {
@@ -14,9 +14,8 @@ export class BronzebeilPoi implements IPoi {
   readonly fact = 'Metallverarbeitung und Fernhandel im Traisental.';
 
   getMinigame(): IMinigame {
-    return new SplashGame({
-      name: `${this.emoji} ${this.name}`,
-      viewSize: 100
+    return new DonkeyKongGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { AdventureGame } from '../minigames/adventure-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class UrzeitSaemenPoi implements IPoi {
@@ -14,10 +14,8 @@ export class UrzeitSaemenPoi implements IPoi {
   readonly fact = 'Verkohlte Emmer- und Einkornreste auf Lössböden.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
-      name: `${this.emoji} ${this.name}`,
-      sequenceLength: 8,
-      scorePerTap: 20
+    return new AdventureGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }

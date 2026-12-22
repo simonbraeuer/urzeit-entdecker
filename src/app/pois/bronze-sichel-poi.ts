@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { HuntGame } from '../minigames/hunt-game';
+import { LunarLanderGame } from '../minigames/lunarlander-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class BronzeSichelPoi implements IPoi {
@@ -14,9 +14,8 @@ export class BronzeSichelPoi implements IPoi {
   readonly fact = 'Knopfsicheln für die Getreideernte im Traisental.';
 
   getMinigame(): IMinigame {
-    return new HuntGame({
-      name: `${this.emoji} ${this.name}`,
-      viewSize: 100
+    return new LunarLanderGame({
+      name: `${this.emoji} ${this.name}`
     });
   }
 }
