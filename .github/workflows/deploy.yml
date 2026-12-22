@@ -36,6 +36,14 @@ jobs:
       - name: Build
         run: npm run build
       
+      - name: Verify build output
+        run: |
+          echo "Build output contents:"
+          ls -la dist/urzeit-entdecker/
+          echo ""
+          echo "index.html exists:"
+          test -f dist/urzeit-entdecker/index.html && echo "✓ Found" || echo "✗ Not found"
+      
       - name: Setup Pages
         uses: actions/configure-pages@v4
       
