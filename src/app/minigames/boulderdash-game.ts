@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Boulder {
   x: number;
@@ -7,7 +7,7 @@ interface Boulder {
   falling: boolean;
 }
 
-export class BoulderDashGame extends CrispWrapperGame {
+export class BoulderDashGame extends CanvasMinigameBase {
   readonly id = 'boulderdash';
   readonly type = 'boulderdash' as const;
 

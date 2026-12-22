@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Rock {
   x: number;
@@ -7,7 +7,7 @@ interface Rock {
   falling: boolean;
 }
 
-export class DigDugGame extends CrispWrapperGame {
+export class DigDugGame extends CanvasMinigameBase {
   readonly id = 'digdug';
   readonly type = 'digdug' as const;
 

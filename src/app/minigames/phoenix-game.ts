@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Enemy {
   x: number;
@@ -8,7 +8,7 @@ interface Enemy {
   destroyed: boolean;
 }
 
-export class PhoenixGame extends CrispWrapperGame {
+export class PhoenixGame extends CanvasMinigameBase {
   readonly id = 'phoenix';
   readonly type = 'phoenix' as const;
 

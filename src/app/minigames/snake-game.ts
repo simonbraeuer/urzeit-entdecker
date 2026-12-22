@@ -1,11 +1,11 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Segment {
   x: number;
   y: number;
 }
 
-export class SnakeGame extends CrispWrapperGame {
+export class SnakeGame extends CanvasMinigameBase {
   readonly id = 'snake';
   readonly type = 'snake' as const;
 

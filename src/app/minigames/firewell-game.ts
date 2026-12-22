@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Flame {
   x: number;
@@ -7,7 +7,7 @@ interface Flame {
   age: number;
 }
 
-export class FirewellGame extends CrispWrapperGame {
+export class FirewellGame extends CanvasMinigameBase {
   readonly id = 'firewell';
   readonly type = 'firewell' as const;
 

@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface MazeCell {
   x: number;
@@ -7,7 +7,7 @@ interface MazeCell {
   visited: boolean;
 }
 
-export class MazeGame extends CrispWrapperGame {
+export class MazeGame extends CanvasMinigameBase {
   readonly id = 'maze';
   readonly type = 'maze' as const;
 

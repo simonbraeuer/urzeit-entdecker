@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Block {
   x: number;
@@ -13,7 +13,7 @@ interface GridCell {
   filled: boolean;
 }
 
-export class TetrisGame extends CrispWrapperGame {
+export class TetrisGame extends CanvasMinigameBase {
   readonly id = 'tetris';
   readonly type = 'tetris' as const;
 

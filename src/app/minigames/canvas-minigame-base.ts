@@ -13,7 +13,7 @@ export interface Particle {
   color: string;
 }
 
-export interface CrispGameConfig {
+export interface CanvasMinigameConfig {
   name?: string;
   viewSize?: number;
   enableParticles?: boolean;
@@ -21,7 +21,7 @@ export interface CrispGameConfig {
   enableSound?: boolean;
 }
 
-export abstract class CrispWrapperGame implements IMinigame {
+export abstract class CanvasMinigameBase implements IMinigame {
   abstract readonly id: string;
   abstract readonly type: GameType;
   readonly name: string;
@@ -40,8 +40,8 @@ export abstract class CrispWrapperGame implements IMinigame {
   protected enableCombo = true;
   protected enableSound = false;
 
-  constructor(config?: CrispGameConfig) {
-    this.name = config?.name ?? 'Crisp Game';
+  constructor(config?: CanvasMinigameConfig) {
+    this.name = config?.name ?? 'Canvas Minigame';
     this.enableParticles = config?.enableParticles ?? true;
     this.enableCombo = config?.enableCombo ?? true;
     this.enableSound = config?.enableSound ?? false;

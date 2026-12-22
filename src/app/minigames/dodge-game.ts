@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Obstacle {
   x: number;
@@ -8,7 +8,7 @@ interface Obstacle {
   vy: number;
 }
 
-export class DodgeGame extends CrispWrapperGame {
+export class DodgeGame extends CanvasMinigameBase {
   readonly id = 'dodge';
   readonly type = 'dodge' as const;
 

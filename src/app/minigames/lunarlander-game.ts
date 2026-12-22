@@ -1,4 +1,4 @@
-import { CrispWrapperGame } from './crisp-wrapper-game';
+import { CanvasMinigameBase } from './canvas-minigame-base';
 
 interface Platform {
   x: number;
@@ -6,7 +6,7 @@ interface Platform {
   width: number;
 }
 
-export class LunarLanderGame extends CrispWrapperGame {
+export class LunarLanderGame extends CanvasMinigameBase {
   readonly id = 'lunarlander';
   readonly type = 'lunarlander' as const;
 
