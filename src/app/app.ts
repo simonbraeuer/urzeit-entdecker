@@ -1,5 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal, viewChild, Type } from '@angular/core';
 import * as L from 'leaflet';
+import { createEmojiIcon } from './utils/emoji-icon';
 import { PoiService, MuseumNussdorfPoi, MammutStoßzahnPoi, LossSchaedelPoi, BronzebeilPoi, KeramikgefaessPoi, FeuersteinKlingePoi, BernsteinKettePoi, RoemischeMuenzePoi, HallstattFibulaPoi, KnochennadelPoi, UrzeitSaemenPoi, LochbeilPoi, SpinnwirtelPoi, SchleifsteinPoi, BronzeSichelPoi, RoemerziegelPoi, GoldspiralePoi, MushelAnhaengerPoi, SchmelztiegelPoi, SchatzkatmerSiegelPoi, IPoi } from './pois';
 import { ProgressService } from './services/progress.service';
 import { MinigameManager } from './services/minigames/minigame-manager.service';
@@ -233,7 +234,9 @@ export class App implements AfterViewInit, OnDestroy {
     this.poiLayer.clearLayers();
     const found = new Set(this.progress.progress().found);
     for (const poi of this.pois()) {
-      const m = L.marker([poi.lat, poi.lng]).bindTooltip(`${poi.id}. ${poi.name} ${found.has(poi.id) ? '✓' : ''}`);
+      const isFound = found.has(poi.id);
+      const icon = createEmojiIcon(poi.emoji, isFound);
+      const m = L.marker([poi.lat, poi.lng], { icon }).bindTooltip(`${poi.id}. ${poi.name} ${isFound ? '✓' : ''}`);
       m.on('click', () => this.selectedPoi.set(poi));
       m.addTo(this.poiLayer);
     }
