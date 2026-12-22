@@ -1,0 +1,18 @@
+export interface PoiItem {
+  id: number;
+  name: string;
+  epoch: string;
+  flur: string;
+  lat: number;
+  lng: number;
+  road: string;
+  emoji: string;
+  game: string;
+  fact: string;
+}
+
+export interface PlayerProgress {
+  found: number[];
+  highScores: Record<number, number>;
+  childName: string;
+}
