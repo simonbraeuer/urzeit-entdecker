@@ -43,6 +43,9 @@ jobs:
           echo ""
           echo "index.html exists:"
           test -f dist/urzeit-entdecker/index.html && echo "✓ Found" || echo "✗ Not found"
+          echo ""
+          echo "index.html content (first 20 lines):"
+          head -20 dist/urzeit-entdecker/index.html
       
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -50,7 +53,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'dist/urzeit-entdecker'
+          path: './dist/urzeit-entdecker/'
       
       - name: Deploy to GitHub Pages
         id: deployment
