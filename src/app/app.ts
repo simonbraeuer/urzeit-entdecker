@@ -1,8 +1,8 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal, viewChild, Type } from '@angular/core';
 import * as L from 'leaflet';
-import { POIS_DATA } from './data/pois.data';
-import { PoiItem } from './models/poi.model';
+import { PoiService, MuseumNussdorfPoi, MammutStoßzahnPoi, LossSchaedelPoi, BronzebeilPoi, KeramikgefaessPoi, FeuersteinKlingePoi, BernsteinKettePoi, RoemischeMuenzePoi, HallstattFibulaPoi, KnochennadelPoi, UrzeitSaemenPoi, LochbeilPoi, SpinnwirtelPoi, SchleifsteinPoi, BronzeSichelPoi, RoemerziegelPoi, GoldspiralePoi, MushelAnhaengerPoi, SchmelztiegelPoi, SchatzkatmerSiegelPoi, IPoi } from './pois';
 import { ProgressService } from './services/progress.service';
+import { MinigameManager } from './services/minigames/minigame-manager.service';
 
 const ENCOUNTER_RADIUS_M = 180;
 
@@ -33,27 +33,19 @@ const ENCOUNTER_RADIUS_M = 180;
       <div #mapHost class="no-print" style="flex:1;min-height:320px;border-radius:12px;overflow:hidden;border:2px solid #d97706;"></div>
 
       <section class="no-print" style="background:#fffbeb;border:2px solid #d97706;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;">
-        <div>
-          <div style="font-weight:700;">{{ selectedPoi().emoji }} {{ selectedPoi().name }}</div>
-          <div style="font-size:0.85rem;">{{ distanceTo(selectedPoi()) }} m · {{ selectedPoi().road }} · {{ selectedPoi().epoch }}</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" (click)="walkToPoi(selectedPoi())">Hierher gehen</button>
-          <button type="button" [disabled]="!isInRange(selectedPoi())" (click)="openMiniGame(selectedPoi())">
-            {{ isInRange(selectedPoi()) ? '🎮 Begegnung starten' : 'Zu weit (>180m)' }}
-          </button>
-        </div>
-      </section>
-
-      @if (activeGamePoi(); as gamePoi) {
-        <section style="background:#0f172a;color:#f8fafc;border-radius:12px;padding:14px;flex-shrink:0;overflow:auto;max-height:300px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>{{ gamePoi.emoji }} Minispiel: {{ gamePoi.name }} ({{ gamePoi.game }})</strong>
-            <button type="button" (click)="activeGamePoi.set(null)">Schließen</button>
+        @if (selectedPoi(); as poi) {
+          <div>
+            <div style="font-weight:700;">{{ poi.emoji }} {{ poi.name }}</div>
+            <div style="font-size:0.85rem;">{{ distanceTo(poi) }} m · {{ poi.road }} · {{ poi.epoch }}</div>
           </div>
-          <canvas #gameCanvas width="360" height="180" (click)="scoreMiniGame(gamePoi)" style="display:block;margin:10px auto;background:#1e293b;border-radius:8px;cursor:pointer;"></canvas>
-        </section>
-      }
+          <div style="display:flex;gap:6px;">
+            <button type="button" (click)="walkToPoi(poi)">Hierher gehen</button>
+            <button type="button" [disabled]="!isInRange(poi)" (click)="openMiniGame(poi)">
+              {{ isInRange(poi) ? '🎮 Begegnung starten' : 'Zu weit (>180m)' }}
+            </button>
+          </div>
+        }
+      </section>
 
       @if (showMuseum()) {
         <section style="background:#fffbeb;border:2px solid #b45309;border-radius:12px;padding:12px;max-height:200px;overflow:auto;flex-shrink:0;">
@@ -78,15 +70,32 @@ const ENCOUNTER_RADIUS_M = 180;
         </section>
       }
     </div>
-  `
+
+    @if (activeGamePoi(); as gamePoi) {
+      <div style="position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;background:#000;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;gap:20px;">
+        <div style="position:absolute;top:20px;left:20px;color:#fff;font-size:24px;font-weight:bold;">
+          {{ gamePoi.emoji }} {{ gamePoi.name }}
+        </div>
+        <button type="button" (click)="closeMiniGame()" style="position:absolute;top:20px;right:20px;background:#dc2626;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:16px;">✕ Schließen</button>
+        
+        <canvas #gameCanvas style="width:90%;max-width:900px;height:70vh;max-height:600px;background:#1e293b;border-radius:12px;cursor:pointer;border:3px solid #d97706;" (click)="onGameCanvasClick($event)"></canvas>
+        
+        <div style="color:#fff;text-align:center;font-size:20px;">
+          <div>Punkte: <span style="font-weight:bold;font-size:28px;">{{ currentGameScore() }}</span></div>
+          <div style="margin-top:10px;font-size:18px;">{{ gameCompleted() ? '✓ 🎉 Fertig!' : '⏳ Spielend...' }}</div>
+        </div>
+      </div>
+    }`
 })
 export class App implements AfterViewInit, OnDestroy {
   readonly progress = inject(ProgressService);
-  readonly pois = signal<PoiItem[]>(POIS_DATA);
+  readonly minigameManager = inject(MinigameManager);
+  readonly poiService = inject(PoiService);
+  readonly pois = signal<IPoi[]>([]);
   readonly playerLat = signal<number>(48.3563);
   readonly playerLng = signal<number>(15.6897);
-  readonly selectedPoi = signal<PoiItem>(POIS_DATA[0]);
-  readonly activeGamePoi = signal<PoiItem | null>(null);
+  readonly selectedPoi = signal<IPoi | null>(null);
+  readonly activeGamePoi = signal<IPoi | null>(null);
   readonly showMuseum = signal<boolean>(false);
   readonly showCertificate = signal<boolean>(false);
   readonly gpsActive = signal<boolean>(false);
@@ -94,6 +103,8 @@ export class App implements AfterViewInit, OnDestroy {
   readonly showSchichten = signal<boolean>(true);
   readonly showAusgrabung = signal<boolean>(true);
   readonly showWege = signal<boolean>(true);
+  readonly currentGameScore = signal<number>(0);
+  readonly gameCompleted = signal<boolean>(false);
 
   private readonly mapHost = viewChild<ElementRef<HTMLDivElement>>('mapHost');
   private readonly gameCanvas = viewChild<ElementRef<HTMLCanvasElement>>('gameCanvas');
@@ -111,6 +122,10 @@ export class App implements AfterViewInit, OnDestroy {
   private watchId: number | null = null;
 
   constructor() {
+    this.pois.set(this.poiService.getAll());
+    const firstPoi = this.poiService.getAll()[0];
+    if (firstPoi) this.selectedPoi.set(firstPoi);
+
     effect(() => {
       const pos: [number, number] = [this.playerLat(), this.playerLng()];
       this.playerMarker?.setLatLng(pos);
@@ -138,7 +153,9 @@ export class App implements AfterViewInit, OnDestroy {
     });
     effect(() => {
       if (this.activeGamePoi()) {
-        setTimeout(() => this.renderMiniGame(this.activeGamePoi()!), 0);
+        this.startGameRenderLoop();
+      } else {
+        this.stopGameRenderLoop();
       }
     });
   }
@@ -222,7 +239,7 @@ export class App implements AfterViewInit, OnDestroy {
     }
   }
 
-  distanceTo(poi: PoiItem): number {
+  distanceTo(poi: IPoi): number {
     const R = 6371000;
     const r = (d: number) => (d * Math.PI) / 180;
     const a =
@@ -231,7 +248,7 @@ export class App implements AfterViewInit, OnDestroy {
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
-  isInRange(poi: PoiItem): boolean {
+  isInRange(poi: IPoi): boolean {
     return this.distanceTo(poi) <= ENCOUNTER_RADIUS_M;
   }
 
@@ -243,7 +260,7 @@ export class App implements AfterViewInit, OnDestroy {
     this.map?.panTo([this.playerLat(), this.playerLng()]);
   }
 
-  walkToPoi(poi: PoiItem): void {
+  walkToPoi(poi: IPoi): void {
     this.playerLat.set(poi.lat);
     this.playerLng.set(poi.lng);
     this.selectedPoi.set(poi);
@@ -268,36 +285,83 @@ export class App implements AfterViewInit, OnDestroy {
     );
   }
 
-  openMiniGame(poi: PoiItem): void {
+  openMiniGame(poi: IPoi): void {
     if (!this.isInRange(poi)) return;
     this.activeGamePoi.set(poi);
+    this.minigameManager.start(poi.getMinigame());
   }
 
-  private renderMiniGame(poi: PoiItem): void {
+  private renderMiniGame(poi: IPoi): void {
     const canvas = this.gameCanvas()?.nativeElement;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Draw simple minigame
-    ctx.fillStyle = '#10b981';
-    ctx.fillRect(40, 60, 100, 60);
-    ctx.fillStyle = '#f0fdf4';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`Klick auf mich!`, 90, 100);
-    
-    // Draw player emoji
-    ctx.font = '48px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText(poi.emoji, 280, 110);
+    this.minigameManager.render(ctx, canvas.width, canvas.height);
+    this.currentGameScore.set(this.minigameManager.getScore());
+    this.gameCompleted.set(this.minigameManager.isComplete());
   }
 
-  scoreMiniGame(poi: PoiItem): void {
-    this.progress.recordScore(poi.id, 50);
+  private gameRenderLoop: ReturnType<typeof setInterval> | null = null;
+
+  private startGameRenderLoop(): void {
+    if (this.gameRenderLoop) clearInterval(this.gameRenderLoop);
+    
+    this.gameRenderLoop = setInterval(() => {
+      if (this.activeGamePoi()) {
+        this.updateCanvasSize();
+        this.renderMiniGame(this.activeGamePoi()!);
+      }
+    }, 50);
+  }
+
+  private updateCanvasSize(): void {
+    const canvas = this.gameCanvas()?.nativeElement;
+    if (!canvas) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    
+    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.scale(dpr, dpr);
+    }
+  }
+
+  private stopGameRenderLoop(): void {
+    if (this.gameRenderLoop) {
+      clearInterval(this.gameRenderLoop);
+      this.gameRenderLoop = null;
+    }
+  }
+
+  onGameCanvasClick(event: MouseEvent): void {
+    const canvas = this.gameCanvas()?.nativeElement;
+    if (!canvas) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    
+    // Normalize click coordinates to canvas logical size
+    const x = (event.clientX - rect.left) * dpr;
+    const y = (event.clientY - rect.top) * dpr;
+    
+    this.minigameManager.handleClick(x, y);
+
+    if (this.minigameManager.isComplete() && this.activeGamePoi()) {
+      this.progress.recordScore(this.activeGamePoi()!.id, this.minigameManager.getScore());
+      setTimeout(() => this.closeMiniGame(), 500);
+    }
+  }
+
+  closeMiniGame(): void {
+    this.stopGameRenderLoop();
     this.activeGamePoi.set(null);
+    this.currentGameScore.set(0);
+    this.gameCompleted.set(false);
   }
 
   onNameInput(event: Event): void {

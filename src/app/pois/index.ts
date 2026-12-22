@@ -1,0 +1,24 @@
+export { IPoi } from './poi.interface';
+export { POI_CONFIG } from './poi.config';
+export { PoiService } from './poi.service';
+
+export { MuseumNussdorfPoi } from './museum-nussdorf-poi';
+export { MammutStoßzahnPoi } from './mammut-stoßzahn-poi';
+export { LossSchaedelPoi } from './löss-schädel-poi';
+export { BronzebeilPoi } from './bronzebeil-poi';
+export { KeramikgefaessPoi } from './keramikgefäss-poi';
+export { FeuersteinKlingePoi } from './feuersteinklinge-poi';
+export { BernsteinKettePoi } from './bernsteinkette-poi';
+export { RoemischeMuenzePoi } from './römische-münze-poi';
+export { HallstattFibulaPoi } from './hallstatt-fibula-poi';
+export { KnochennadelPoi } from './knochennadel-poi';
+export { UrzeitSaemenPoi } from './urzeit-samen-poi';
+export { LochbeilPoi } from './lochbeil-poi';
+export { SpinnwirtelPoi } from './spinnwirtel-poi';
+export { SchleifsteinPoi } from './schleifstein-poi';
+export { BronzeSichelPoi } from './bronze-sichel-poi';
+export { RoemerziegelPoi } from './römerziegel-poi';
+export { GoldspiralePoi } from './goldspirale-poi';
+export { MushelAnhaengerPoi } from './muschel-anhänger-poi';
+export { SchmelztiegelPoi } from './schmelztiegel-poi';
+export { SchatzkatmerSiegelPoi } from './schatzkammer-siegel-poi';

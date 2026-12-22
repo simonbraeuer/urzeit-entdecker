@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Generate Minigames",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs = require('fs'); const path = require('path'); const games = [{id:'mammut-run',class:'MammutRunGame',name:'Mammut Run'},{id:'tool-craft',class:'ToolCraftGame',name:'Tool Crafting'},{id:'hunt',class:'HuntGame',name:'The Hunt'},{id:'gather',class:'GatherGame',name:'Gather Berries'},{id:'stone-stack',class:'StoneStackGame',name:'Stone Stacker'},{id:'fire-keeper',class:'FireKeeperGame',name:'Fire Keeper'}]; games.forEach(g=>{const code=`import { IMinigame } from '../services/minigames/minigame.interface';\\n\\nexport interface ${g.class}Config {\\n  scorePerAction?: number;\\n}\\n\\nexport class ${g.class} implements IMinigame {\\n  readonly id = '${g.id}';\\n  readonly name: string;\\n  readonly type = '${g.id}' as const;\\n  \\n  private score = 0;\\n  private actionCount = 0;\\n  private targetActions = 10;\\n  private scorePerAction: number;\\n\\n  constructor(config?: ${g.class}Config & { name?: string }) {\\n    this.name = config?.name ?? '${g.name}';\\n    this.scorePerAction = config?.scorePerAction ?? 15;\\n  }\\n\\n  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {\\n    ctx.clearRect(0, 0, width, height);\\n    ctx.fillStyle = '#1e293b';\\n    ctx.fillRect(0, 0, width, height);\\n    \\n    ctx.fillStyle = '#10b981';\\n    const progressWidth = (this.actionCount / this.targetActions) * (width - 20);\\n    ctx.fillRect(10, 20, progressWidth, 30);\\n    ctx.strokeStyle = '#059669';\\n    ctx.lineWidth = 2;\\n    ctx.strokeRect(10, 20, width - 20, 30);\\n    \\n    ctx.fillStyle = '#ffffff';\\n    ctx.font = \\`bold \\${Math.max(20, width * 0.06)}px sans-serif\\`;\\n    ctx.textAlign = 'center';\\n    ctx.fillText(this.name, width / 2, height / 2);\\n    ctx.fillText(\\`Actions: \\${this.actionCount}/\\${this.targetActions}\\`, width / 2, height - 30);\\n  }\\n\\n  handleClick(x: number, y: number): void {\\n    if (this.actionCount < this.targetActions) {\\n      this.actionCount++;\\n      this.score = this.actionCount * this.scorePerAction;\\n    }\\n  }\\n\\n  reset(): void {\\n    this.score = 0;\\n    this.actionCount = 0;\\n  }\\n\\n  getScore(): number {\\n    return this.score;\\n  }\\n\\n  isComplete(): boolean {\\n    return this.actionCount >= this.targetActions;\\n  }\\n}\\n`; fs.writeFileSync(path.join('src/app/minigames', g.id + '-game.ts'), code, 'utf8'); console.log('Created ' + g.id + '-game.ts');});"
+			],
+			"group": "build"
+		},
+		{}
+	]
+}

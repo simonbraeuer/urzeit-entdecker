@@ -8,6 +8,7 @@ export interface PoiItem {
   road: string;
   emoji: string;
   game: string;
+  gameToken: 'click' | 'tapping';
   fact: string;
 }
 
