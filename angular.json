@@ -8,7 +8,7 @@
       "sourceRoot": "src",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/urzeit-entdecker",
             "index": "src/index.html",
@@ -20,13 +20,20 @@
             "styles": [
               "node_modules/leaflet/dist/leaflet.css",
               "src/styles.css"
-            ]
+            ],
+            "baseHref": "/urzeit-entdecker/"
           }
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server"
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "urzeit-entdecker:build"
+          }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
