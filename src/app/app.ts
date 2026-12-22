@@ -350,9 +350,9 @@ export class App implements AfterViewInit, OnDestroy {
     const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     
-    // Normalize click coordinates to canvas logical size
-    const x = (event.clientX - rect.left) * dpr;
-    const y = (event.clientY - rect.top) * dpr;
+    // Normalize click coordinates to canvas logical size (divide by DPR, not multiply)
+    const x = (event.clientX - rect.left) / dpr;
+    const y = (event.clientY - rect.top) / dpr;
     
     this.minigameManager.handleClick(x, y);
 
