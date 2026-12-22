@@ -17,7 +17,7 @@ export class AvoidGame extends CanvasMinigameBase {
   private playerY = 150;
   private playerSize = 12;
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

@@ -48,7 +48,12 @@ export abstract class CanvasMinigameBase implements IMinigame {
     this.loadHighScore();
   }
 
-  abstract render(ctx: CanvasRenderingContext2D, width: number, height: number): void;
+  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+    this.update(ctx, width, height);
+    this.drawHUD(ctx, width, height);
+  }
+
+  protected abstract update(ctx: CanvasRenderingContext2D, width: number, height: number): void;
   abstract handleClick(x: number, y: number): void;
 
   reset(): void {

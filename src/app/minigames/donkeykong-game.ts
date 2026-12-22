@@ -30,7 +30,7 @@ export class DonkeyKongGame extends CanvasMinigameBase {
     super({ ...config, name: config?.name ?? 'Donkey Kong' });
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

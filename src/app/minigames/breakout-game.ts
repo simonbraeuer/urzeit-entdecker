@@ -36,7 +36,7 @@ export class BreakoutGame extends CanvasMinigameBase {
     this.paddle = { x: 175, width: 50, height: 8 };
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

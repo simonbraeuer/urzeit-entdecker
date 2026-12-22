@@ -21,7 +21,7 @@ export class DefenderGame extends CanvasMinigameBase {
     super({ ...config, name: config?.name ?? 'Defender' });
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

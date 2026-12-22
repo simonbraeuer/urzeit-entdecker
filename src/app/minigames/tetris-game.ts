@@ -51,7 +51,7 @@ export class TetrisGame extends CanvasMinigameBase {
     };
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

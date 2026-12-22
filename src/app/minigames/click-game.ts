@@ -21,7 +21,7 @@ export class ClickGame implements IMinigame {
     this.scorePerClick = config?.scorePerClick ?? 10;
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     ctx.clearRect(0, 0, width, height);
     
     // Draw background

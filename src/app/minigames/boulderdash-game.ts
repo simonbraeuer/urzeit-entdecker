@@ -20,7 +20,7 @@ export class BoulderDashGame extends CanvasMinigameBase {
     super({ ...config, name: config?.name ?? 'Boulder Dash' });
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

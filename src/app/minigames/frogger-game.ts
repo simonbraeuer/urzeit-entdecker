@@ -27,7 +27,7 @@ export class FroggerGame extends CanvasMinigameBase {
     super({ ...config, name: config?.name ?? 'Frogger' });
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 

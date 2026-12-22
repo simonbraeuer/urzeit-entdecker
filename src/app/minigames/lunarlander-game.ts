@@ -21,7 +21,7 @@ export class LunarLanderGame extends CanvasMinigameBase {
     this.landingPlatform = { x: 150, y: 350, width: 100 };
   }
 
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  protected update(ctx: CanvasRenderingContext2D, width: number, height: number): void {
     this.ticks++;
     this.updateDifficulty();
 
