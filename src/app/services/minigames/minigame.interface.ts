@@ -1,4 +1,4 @@
-export type GameType = 'click' | 'tapping';
+export type GameType = 'click' | 'tapping' | 'collect' | 'avoid';
 
 export interface IMinigame {
   readonly id: string;

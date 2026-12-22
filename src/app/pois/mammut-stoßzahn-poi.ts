@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { CollectGame } from '../minigames/collect-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class MammutStoßzahnPoi implements IPoi {
@@ -14,10 +14,9 @@ export class MammutStoßzahnPoi implements IPoi {
   readonly fact = 'Eiszeitliche Knochen- und Stoßzahnfunde aus dem Löss nahe der Traisen.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
+    return new CollectGame({
       name: `${this.emoji} ${this.name}`,
-      sequenceLength: 9,
-      scorePerTap: 20
+      viewSize: 100
     });
   }
 }

@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { AvoidGame } from '../minigames/avoid-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class FeuersteinKlingePoi implements IPoi {
@@ -14,10 +14,9 @@ export class FeuersteinKlingePoi implements IPoi {
   readonly fact = 'Geklingte Silex-Werkzeuge für Holz- und Lederarbeit.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
+    return new AvoidGame({
       name: `${this.emoji} ${this.name}`,
-      sequenceLength: 8,
-      scorePerTap: 20
+      viewSize: 100
     });
   }
 }
