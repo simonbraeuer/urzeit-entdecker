@@ -10,7 +10,7 @@ const ENCOUNTER_RADIUS_M = 180;
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div style="display:flex;flex-direction:column;height:100vh;padding:12px;gap:10px;">
+    <div style="display:flex;flex-direction:column;width:100%;height:100%;padding:12px;gap:10px;box-sizing:border-box;overflow:hidden;">
       <header class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong>🦣 Urzeit-Entdecker ({{ progress.progress().found.length }}/{{ pois().length }})</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -32,7 +32,7 @@ const ENCOUNTER_RADIUS_M = 180;
 
       <div #mapHost class="no-print" style="flex:1;min-height:320px;border-radius:12px;overflow:hidden;border:2px solid #d97706;"></div>
 
-      <section class="no-print" style="background:#fffbeb;border:2px solid #d97706;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <section class="no-print" style="background:#fffbeb;border:2px solid #d97706;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0;">
         <div>
           <div style="font-weight:700;">{{ selectedPoi().emoji }} {{ selectedPoi().name }}</div>
           <div style="font-size:0.85rem;">{{ distanceTo(selectedPoi()) }} m · {{ selectedPoi().road }} · {{ selectedPoi().epoch }}</div>
@@ -46,7 +46,7 @@ const ENCOUNTER_RADIUS_M = 180;
       </section>
 
       @if (activeGamePoi(); as gamePoi) {
-        <section style="background:#0f172a;color:#f8fafc;border-radius:12px;padding:14px;">
+        <section style="background:#0f172a;color:#f8fafc;border-radius:12px;padding:14px;flex-shrink:0;overflow:auto;max-height:300px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>{{ gamePoi.emoji }} Minispiel: {{ gamePoi.name }} ({{ gamePoi.game }})</strong>
             <button type="button" (click)="activeGamePoi.set(null)">Schließen</button>
@@ -56,7 +56,7 @@ const ENCOUNTER_RADIUS_M = 180;
       }
 
       @if (showMuseum()) {
-        <section style="background:#fffbeb;border:2px solid #b45309;border-radius:12px;padding:12px;max-height:220px;overflow:auto;">
+        <section style="background:#fffbeb;border:2px solid #b45309;border-radius:12px;padding:12px;max-height:200px;overflow:auto;flex-shrink:0;">
           <div style="display:flex;justify-content:space-between;"><strong>🏛️ Museum</strong><button type="button" (click)="showMuseum.set(false)">✕</button></div>
           <ul>
             @for (poi of pois(); track poi.id) {
@@ -67,7 +67,7 @@ const ENCOUNTER_RADIUS_M = 180;
       }
 
       @if (showCertificate()) {
-        <section style="background:#fffbeb;border:2px solid #15803d;border-radius:12px;padding:14px;">
+        <section style="background:#fffbeb;border:2px solid #15803d;border-radius:12px;padding:14px;flex-shrink:0;overflow:auto;max-height:200px;">
           <strong>📜 Urzeit-Entdecker Urkunde</strong>
           <div style="margin:8px 0;">
             <input type="text" placeholder="Name des Kindes" [value]="progress.progress().childName" (input)="onNameInput($event)" />
