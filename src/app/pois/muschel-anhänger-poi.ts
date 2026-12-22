@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { FirewellGame } from '../minigames/firewell-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class MushelAnhaengerPoi implements IPoi {
@@ -14,10 +14,9 @@ export class MushelAnhaengerPoi implements IPoi {
   readonly fact = 'Spondylus-Muscheln aus dem Mittelmeer.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
+    return new FirewellGame({
       name: `${this.emoji} ${this.name}`,
-      sequenceLength: 10,
-      scorePerTap: 20
+      viewSize: 100
     });
   }
 }

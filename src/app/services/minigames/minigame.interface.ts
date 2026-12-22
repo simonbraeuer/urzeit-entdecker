@@ -1,4 +1,4 @@
-export type GameType = 'click' | 'tapping' | 'collect' | 'avoid';
+export type GameType = 'click' | 'tapping' | 'collect' | 'avoid' | 'boxgun' | 'hunt' | 'splash' | 'dodge' | 'archery' | 'firewell';
 
 export interface IMinigame {
   readonly id: string;

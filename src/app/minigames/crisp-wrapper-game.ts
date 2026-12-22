@@ -1,7 +1,5 @@
 import { IMinigame, GameType } from '../services/minigames/minigame.interface';
 
-declare const g: any;
-
 export interface CrispGameConfig {
   name?: string;
   viewSize?: number;
@@ -12,62 +10,42 @@ export abstract class CrispWrapperGame implements IMinigame {
   abstract readonly type: GameType;
   readonly name: string;
   
-  protected game: any;
-  protected canvas: HTMLCanvasElement | null = null;
-  protected isRunning = false;
+  protected score = 0;
+  protected isGameOver = false;
+  protected ticks = 0;
+  protected difficulty = 1;
 
   constructor(config?: CrispGameConfig) {
     this.name = config?.name ?? 'Crisp Game';
-    this.game = this.createGame();
   }
 
-  protected abstract createGame(): any;
-  protected abstract initializeGame(): void;
-
-  render(ctx: CanvasRenderingContext2D, width: number, height: number): void {
-    if (!this.canvas) {
-      this.canvas = document.createElement('canvas');
-      this.canvas.width = width;
-      this.canvas.height = height;
-      this.initializeGame();
-      this.isRunning = true;
-    }
-
-    if (this.canvas.width !== width || this.canvas.height !== height) {
-      this.canvas.width = width;
-      this.canvas.height = height;
-    }
-
-    const tempCtx = this.canvas.getContext('2d');
-    if (tempCtx && this.isRunning) {
-      this.game.update();
-      this.game.draw(tempCtx);
-
-      ctx.drawImage(this.canvas, 0, 0);
-    }
-  }
-
-  handleClick(x: number, y: number): void {
-    if (this.isRunning && this.game.pointerX !== undefined) {
-      this.game.pointerX = x;
-      this.game.pointerY = y;
-      this.game.isPressed = true;
-    }
-  }
+  abstract render(ctx: CanvasRenderingContext2D, width: number, height: number): void;
+  abstract handleClick(x: number, y: number): void;
 
   reset(): void {
-    this.isRunning = false;
-    this.canvas = null;
-    if (this.game && this.game.reset) {
-      this.game.reset();
-    }
+    this.score = 0;
+    this.isGameOver = false;
+    this.ticks = 0;
+    this.difficulty = 1;
   }
 
   getScore(): number {
-    return this.game && this.game.score ? Math.floor(this.game.score) : 0;
+    return Math.floor(this.score);
   }
 
   isComplete(): boolean {
-    return this.game && this.game.isGameOver ? true : false;
+    return this.isGameOver;
+  }
+
+  protected incrementScore(points: number): void {
+    this.score += points;
+  }
+
+  protected endGame(): void {
+    this.isGameOver = true;
+  }
+
+  protected updateDifficulty(): void {
+    this.difficulty = 1 + Math.floor(this.ticks / 3600);
   }
 }

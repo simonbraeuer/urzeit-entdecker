@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { DodgeGame } from '../minigames/dodge-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class GoldspiralePoi implements IPoi {
@@ -14,10 +14,9 @@ export class GoldspiralePoi implements IPoi {
   readonly fact = 'Spiralröllchen aus Edelmetall.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
+    return new DodgeGame({
       name: `${this.emoji} ${this.name}`,
-      sequenceLength: 9,
-      scorePerTap: 20
+      viewSize: 100
     });
   }
 }

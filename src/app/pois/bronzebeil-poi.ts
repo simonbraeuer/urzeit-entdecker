@@ -1,5 +1,5 @@
 import { IPoi } from './poi.interface';
-import { TappingGame } from '../minigames/tapping-game';
+import { SplashGame } from '../minigames/splash-game';
 import { IMinigame } from '../services/minigames/minigame.interface';
 
 export class BronzebeilPoi implements IPoi {
@@ -14,10 +14,9 @@ export class BronzebeilPoi implements IPoi {
   readonly fact = 'Metallverarbeitung und Fernhandel im Traisental.';
 
   getMinigame(): IMinigame {
-    return new TappingGame({
+    return new SplashGame({
       name: `${this.emoji} ${this.name}`,
-      sequenceLength: 11,
-      scorePerTap: 20
+      viewSize: 100
     });
   }
 }
