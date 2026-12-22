@@ -2,9 +2,25 @@
 <html lang="de">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  
+  <!-- App Meta Tags -->
   <title>Urzeit-Entdecker: Nußdorf ob der Traisen</title>
+  <meta name="description" content="Interaktive Pokémon-GO-ähnliche Entdecker-App mit Leaflet-Karte. Erkunden Sie die Urzeit-Fundstellen entlang öffentlicher Wege." />
+  <meta name="theme-color" content="#2c3e50" />
+  <meta name="color-scheme" content="light" />
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/urzeit-entdecker/manifest.webmanifest" />
+  
+  <!-- iOS Support -->
+  <meta name="apple-mobile-web-app-capable" content="true" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Urzeit-Entdecker" />
+  <link rel="apple-touch-icon" href="/urzeit-entdecker/assets/icons/apple-touch-icon.png" />
+  
+  <!-- Leaflet CSS -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -14,5 +30,14 @@
 </head>
 <body>
   <app-root></app-root>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/urzeit-entdecker/ngsw-worker.js')
+        .then(registration => console.log('Service Worker registered:', registration))
+        .catch(error => console.log('Service Worker registration failed:', error));
+    }
+  </script>
 </body>
 </html>
