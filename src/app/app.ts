@@ -96,6 +96,7 @@ export class App implements AfterViewInit, OnDestroy {
   readonly showWege = signal<boolean>(true);
 
   private readonly mapHost = viewChild<ElementRef<HTMLDivElement>>('mapHost');
+  private readonly gameCanvas = viewChild<ElementRef<HTMLCanvasElement>>('gameCanvas');
   private map: L.Map | null = null;
   private playerMarker: L.CircleMarker | null = null;
   private radiusCircle: L.Circle | null = null;
@@ -133,6 +134,11 @@ export class App implements AfterViewInit, OnDestroy {
       } else {
         if (this.map.hasLayer(this.urzeitLayer)) this.map.removeLayer(this.urzeitLayer);
         this.topoLayer.addTo(this.map).bringToBack();
+      }
+    });
+    effect(() => {
+      if (this.activeGamePoi()) {
+        setTimeout(() => this.renderMiniGame(this.activeGamePoi()!), 0);
       }
     });
   }
@@ -265,6 +271,28 @@ export class App implements AfterViewInit, OnDestroy {
   openMiniGame(poi: PoiItem): void {
     if (!this.isInRange(poi)) return;
     this.activeGamePoi.set(poi);
+  }
+
+  private renderMiniGame(poi: PoiItem): void {
+    const canvas = this.gameCanvas()?.nativeElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw simple minigame
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(40, 60, 100, 60);
+    ctx.fillStyle = '#f0fdf4';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Klick auf mich!`, 90, 100);
+    
+    // Draw player emoji
+    ctx.font = '48px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(poi.emoji, 280, 110);
   }
 
   scoreMiniGame(poi: PoiItem): void {
