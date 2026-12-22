@@ -2,28 +2,28 @@
 
 This document maps each POI location to its corresponding minigame implementation.
 
-| Icon | POI # | Location Name | Minigame | File |
-|------|-------|---------------|----------|------|
-| 🏛️ | 1 | Urzeitmuseum Nussdorf-Traisental | Collect Game | [collect-game.ts](src/app/minigames/collect-game.ts) |
-| 🦣 | 2 | Mammut-Stoßzahn am Bachweg | Collect Game | [collect-game.ts](src/app/minigames/collect-game.ts) |
-| 💀 | 3 | Löss-Schädel von Franzhausen | Centipede Game | [centipede-game.ts](src/app/minigames/centipede-game.ts) |
-| 🪓 | 4 | Bronzebeil am Weinbergweg | Donkey Kong Game | [donkeykong-game.ts](src/app/minigames/donkeykong-game.ts) |
-| 🏺 | 5 | Keramikgefäß Reichersdorf | Tetris Game | [tetris-game.ts](src/app/minigames/tetris-game.ts) |
-| 🗡️ | 6 | Feuersteinklinge am Steig | Space Invaders Game | [spaceinvaders-game.ts](src/app/minigames/spaceinvaders-game.ts) |
-| 📿 | 7 | Bernsteinkette vom Pfad | Breakout Game | [breakout-game.ts](src/app/minigames/breakout-game.ts) |
-| 🪙 | 8 | Römische Münze am Feldweg | Defender Game | [defender-game.ts](src/app/minigames/defender-game.ts) |
-| 🧷 | 9 | Hallstatt-Fibula am Hang | Joust Game | [joust-game.ts](src/app/minigames/joust-game.ts) |
-| 🦴 | 10 | Knochennadel am Uferweg | Frogger Game | [frogger-game.ts](src/app/minigames/frogger-game.ts) |
-| 🌾 | 11 | Urzeit-Samen am Rain | Adventure Game | [adventure-game.ts](src/app/minigames/adventure-game.ts) |
-| 🔨 | 12 | Lochbeil am Hohlweg | Dig Dug Game | [digdug-game.ts](src/app/minigames/digdug-game.ts) |
-| 🌀 | 13 | Spinnwirtel in Oberndorf | Tempest Game | [tempest-game.ts](src/app/minigames/tempest-game.ts) |
-| 🪨 | 14 | Schleifstein an der Furt | Boulder Dash Game | [boulderdash-game.ts](src/app/minigames/boulderdash-game.ts) |
-| 🌙 | 15 | Bronze-Sichel am Pfad | Lunar Lander Game | [lunarlander-game.ts](src/app/minigames/lunarlander-game.ts) |
-| 🧱 | 16 | Römerziegel am Straßenrand | Phoenix Game | [phoenix-game.ts](src/app/minigames/phoenix-game.ts) |
-| 👑 | 17 | Goldspirale am Hügelweg | Asteroids Game | [asteroids-game.ts](src/app/minigames/asteroids-game.ts) |
-| 🐚 | 18 | Muschel-Anhänger am Steg | Snake Game | [snake-game.ts](src/app/minigames/snake-game.ts) |
-| 🔥 | 19 | Schmelztiegel am Hangweg | Galaga Game | [galaga-game.ts](src/app/minigames/galaga-game.ts) |
-| 🗝️ | 20 | Schatzkammer-Siegel | Maze Game | [maze-game.ts](src/app/minigames/maze-game.ts) |
+| Icon | POI # | Location Name | Minigame | Source File | Live Demo |
+|------|-------|---------------|----------|-------------|-----------|
+| 🏛️ | 1 | Urzeitmuseum Nussdorf-Traisental | Collect Game | [collect-game.ts](src/app/minigames/collect-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=1) |
+| 🦣 | 2 | Mammut-Stoßzahn am Bachweg | Collect Game | [collect-game.ts](src/app/minigames/collect-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=2) |
+| 💀 | 3 | Löss-Schädel von Franzhausen | Centipede Game | [centipede-game.ts](src/app/minigames/centipede-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=3) |
+| 🪓 | 4 | Bronzebeil am Weinbergweg | Donkey Kong Game | [donkeykong-game.ts](src/app/minigames/donkeykong-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=4) |
+| 🏺 | 5 | Keramikgefäß Reichersdorf | Tetris Game | [tetris-game.ts](src/app/minigames/tetris-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=5) |
+| 🗡️ | 6 | Feuersteinklinge am Steig | Space Invaders Game | [spaceinvaders-game.ts](src/app/minigames/spaceinvaders-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=6) |
+| 📿 | 7 | Bernsteinkette vom Pfad | Breakout Game | [breakout-game.ts](src/app/minigames/breakout-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=7) |
+| 🪙 | 8 | Römische Münze am Feldweg | Defender Game | [defender-game.ts](src/app/minigames/defender-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=8) |
+| 🧷 | 9 | Hallstatt-Fibula am Hang | Joust Game | [joust-game.ts](src/app/minigames/joust-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=9) |
+| 🦴 | 10 | Knochennadel am Uferweg | Frogger Game | [frogger-game.ts](src/app/minigames/frogger-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=10) |
+| 🌾 | 11 | Urzeit-Samen am Rain | Adventure Game | [adventure-game.ts](src/app/minigames/adventure-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=11) |
+| 🔨 | 12 | Lochbeil am Hohlweg | Dig Dug Game | [digdug-game.ts](src/app/minigames/digdug-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=12) |
+| 🌀 | 13 | Spinnwirtel in Oberndorf | Tempest Game | [tempest-game.ts](src/app/minigames/tempest-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=13) |
+| 🪨 | 14 | Schleifstein an der Furt | Boulder Dash Game | [boulderdash-game.ts](src/app/minigames/boulderdash-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=14) |
+| 🌙 | 15 | Bronze-Sichel am Pfad | Lunar Lander Game | [lunarlander-game.ts](src/app/minigames/lunarlander-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=15) |
+| 🧱 | 16 | Römerziegel am Straßenrand | Phoenix Game | [phoenix-game.ts](src/app/minigames/phoenix-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=16) |
+| 👑 | 17 | Goldspirale am Hügelweg | Asteroids Game | [asteroids-game.ts](src/app/minigames/asteroids-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=17) |
+| 🐚 | 18 | Muschel-Anhänger am Steg | Snake Game | [snake-game.ts](src/app/minigames/snake-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=18) |
+| 🔥 | 19 | Schmelztiegel am Hangweg | Galaga Game | [galaga-game.ts](src/app/minigames/galaga-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=19) |
+| 🗝️ | 20 | Schatzkammer-Siegel | Maze Game | [maze-game.ts](src/app/minigames/maze-game.ts) | [🎮 Play](https://simonbraeuer.github.io/urzeit-entdecker/?poi=20) |
 
 ## Other Minigames
 
