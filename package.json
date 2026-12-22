@@ -2,6 +2,10 @@
   "name": "urzeit-entdecker-nussdorf",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
