@@ -114,6 +114,8 @@ export class App implements AfterViewInit, OnDestroy {
     // Check for poi query parameter for E2E testing
     const params = new URLSearchParams(window.location.search);
     const poiParam = params.get('poi');
+    const playParam = params.get('play');
+    const autoPlayGame = playParam === 'true';
     
     let selectedPoiToSet: IPoi | null = null;
     
@@ -168,6 +170,11 @@ export class App implements AfterViewInit, OnDestroy {
         this.stopGameRenderLoop();
       }
     });
+    
+    // Auto-start game if play=true parameter is set with a valid POI
+    if (autoPlayGame && selectedPoiToSet) {
+      setTimeout(() => this.openMiniGame(selectedPoiToSet!), 100);
+    }
   }
 
   ngAfterViewInit(): void {
