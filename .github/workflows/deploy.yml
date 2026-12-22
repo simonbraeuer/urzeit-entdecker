@@ -41,11 +41,14 @@ jobs:
           echo "Build output contents:"
           ls -la dist/urzeit-entdecker/
           echo ""
+          echo "Browser directory contents:"
+          ls -la dist/urzeit-entdecker/browser/
+          echo ""
           echo "index.html exists:"
-          test -f dist/urzeit-entdecker/index.html && echo "✓ Found" || echo "✗ Not found"
+          test -f dist/urzeit-entdecker/browser/index.html && echo "✓ Found" || echo "✗ Not found"
           echo ""
           echo "index.html content (first 20 lines):"
-          head -20 dist/urzeit-entdecker/index.html
+          head -20 dist/urzeit-entdecker/browser/index.html
       
       - name: Setup Pages
         uses: actions/configure-pages@v4
